@@ -432,7 +432,7 @@ details.ls[open]>summary{margin-bottom:8px}
 
 /* ---- 案内役：フクロウ機長（羽ばたき5回→スピン1回） ---- */
 .owl{display:flex;align-items:center;gap:12px;margin:0 0 8px}
-.owl .ow{width:132px;height:auto;flex:none;overflow:visible;transform-origin:50% 90%;animation:owlcyc 7.5s ease-in-out infinite;animation-delay:var(--od,0s);filter:drop-shadow(0 6px 8px rgba(10,18,50,.25))}
+.owl .ow{width:132px;height:auto;flex:none;overflow:visible;transform-origin:50% 90%;animation:owlcyc 3.6s ease-in-out infinite;animation-delay:var(--od,0s);filter:drop-shadow(0 6px 8px rgba(10,18,50,.25))}
 .owl.big .ow{width:176px}
 .owl.now .ow{width:128px}
 .owl .wl,.owl .wr{transform-box:fill-box;animation-duration:7.5s;animation-iteration-count:infinite;animation-delay:var(--od,0s);animation-timing-function:ease-in-out}
@@ -440,7 +440,7 @@ details.ls[open]>summary{margin-bottom:8px}
 .owl .wr{transform-origin:0% 15%;animation-name:wingr}
 @keyframes wingl{0%{transform:none}4%{transform:rotate(48deg) scale(1.2)}8%{transform:none}12%{transform:rotate(48deg) scale(1.2)}16%{transform:none}20%{transform:rotate(48deg) scale(1.2)}24%{transform:none}28%{transform:rotate(48deg) scale(1.2)}32%{transform:none}36%{transform:rotate(48deg) scale(1.2)}40%{transform:none}}
 @keyframes wingr{0%{transform:none}4%{transform:rotate(-48deg) scale(1.2)}8%{transform:none}12%{transform:rotate(-48deg) scale(1.2)}16%{transform:none}20%{transform:rotate(-48deg) scale(1.2)}24%{transform:none}28%{transform:rotate(-48deg) scale(1.2)}32%{transform:none}36%{transform:rotate(-48deg) scale(1.2)}40%{transform:none}}
-@keyframes owlcyc{0%,44%{transform:translateY(0)}48%{transform:translateY(-22px) scale(1.04)}56%{transform:translateY(-26px) perspective(500px) rotateY(180deg)}64%{transform:translateY(-4px) perspective(500px) rotateY(360deg)}68%{transform:translateY(0) scale(1.04,.94)}72%,100%{transform:translateY(0)}}
+@keyframes owlcyc{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .owl.r{flex-direction:row-reverse}
 .owl.c{justify-content:center}
 .owl .bb{position:relative;flex:1;max-width:520px;background:#FFF6D8;border:1.5px solid #F2B705;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.6;color:var(--navy);font-weight:700}
@@ -452,8 +452,8 @@ details.ls[open]>summary{margin-bottom:8px}
 .owl.fl .ow{width:112px;--od:-2s}
 .owl.fl .bb{max-width:190px;font-size:12px;padding:8px 11px}
 .owl.fl .bb:before{left:auto;right:36px;top:auto;bottom:-7px;transform:rotate(-45deg)}
-.owl.fl.spin .ow{animation:owlspin .9s ease-in-out 1}
-@keyframes owlspin{0%{transform:translateY(0)}35%{transform:translateY(-30px) perspective(500px) rotateY(180deg)}70%{transform:translateY(-6px) perspective(500px) rotateY(360deg)}100%{transform:translateY(0)}}
+
+
 @media (max-width:600px){.owl .ow{width:96px}.owl.big .ow{width:124px}.owl.now .ow{width:100px}.owl.fl .ow{width:80px}.owl.fl .bb{display:none}.owl .bb{font-size:13px;padding:8px 11px}}
 @media print{.owl.fl{display:none}}
 @media (prefers-reduced-motion:reduce){.owl .ow,.owl .wl,.owl .wr{animation:none!important}}
@@ -803,7 +803,7 @@ function owlBox(cls,msg,nm){return '<div class="owl '+cls+'">'+OWL+(msg?'<div cl
   if(f)f.insertAdjacentHTML("beforebegin",owlBox("big c","ここまで読んでくれてありがとう！ チェックして、また来てくださいね。"));
   var tips=["今日は動画を1本だけ見てみませんか？","できたらチェック。小さな一歩が、ゴールへの近道です。","英語は毎日少しずつ。1日5分でも大丈夫。","わからないときは、Discordで気軽に聞いてくださいね。","同期のみんなも、同じ道を進んでいます。"],ti=0;
   var fl=document.createElement("div");fl.className="owl fl";fl.innerHTML=OWL+'<div class="bb"><small>ホー機長</small><span id="flT">'+tips[0]+'</span></div>';document.body.appendChild(fl);
-  fl.addEventListener("click",function(){fl.classList.remove("spin");void fl.offsetWidth;fl.classList.add("spin");ti=(ti+1)%tips.length;document.getElementById("flT").textContent=tips[ti]});
+  fl.addEventListener("click",function(){ti=(ti+1)%tips.length;document.getElementById("flT").textContent=tips[ti]});
   setInterval(function(){ti=(ti+1)%tips.length;var e=document.getElementById("flT");if(e)e.textContent=tips[ti]},14000);
 })();
 build(); apply();
