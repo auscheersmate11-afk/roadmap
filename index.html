@@ -385,6 +385,50 @@ details.ls[open]>summary{margin-bottom:8px}
 .route li.cur a .pl{display:block}.route li.cur a .rn{display:none}
 .route span b{color:var(--sky)}
 @media (max-width:640px){.ph:not(.hasimg){padding-right:16px}.ph .stub{display:none}.ph .tag{margin-left:6px}}
+
+/* ---- 第4版：全体マップ（フライトボード）・パスポートのスタンプ・たたむ・次の一歩 ---- */
+.map{margin-bottom:40px}
+.board{border-radius:var(--r-lg);overflow:hidden;background:linear-gradient(180deg,#14224F,#0B1430);box-shadow:0 4px 0 #050A1E,0 26px 44px -22px rgba(10,18,48,.8)}
+.board .bh{display:flex;align-items:center;gap:10px;padding:14px 18px;color:#FFD45A;font-family:var(--f-num);font-weight:900;letter-spacing:.16em;font-size:13px;border-bottom:1px solid rgba(255,255,255,.12)}
+.board .bh .pl{width:20px;height:20px;transform:rotate(45deg)}
+.board .bh i{margin-left:auto;font-style:normal;font-family:var(--f-body);letter-spacing:0;font-size:12px;color:rgba(255,255,255,.7);font-weight:500}
+.fb{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 18px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+.fb:last-child{border-bottom:0}
+.fb:hover{background:rgba(255,255,255,.05)}
+.fb .fm{font-family:var(--f-num);font-weight:900;font-size:15px;color:#FFD45A;font-variant-numeric:tabular-nums}
+.fb .fm small{display:block;font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.55);font-weight:800}
+.fb .ft b{display:block;font-size:15.5px;font-weight:900;line-height:1.4}
+.fb .ft small{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:1px}
+.fb .ft .fbar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.14);margin-top:7px;overflow:hidden;max-width:260px}
+.fb .ft .fbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFE59A,#F2B705);transition:width .4s}
+.fb .fs{font-size:11.5px;font-weight:900;border-radius:var(--r-pill);padding:4px 12px;white-space:nowrap;background:rgba(255,255,255,.1);color:rgba(255,255,255,.7)}
+.fb.cur{background:linear-gradient(90deg,rgba(242,183,5,.2),transparent 70%)}
+.fb.cur .fs{background:linear-gradient(180deg,#FFD45A,#F2B705);color:#0F1D45}
+.fb.done .fs{background:rgba(79,209,188,.2);color:#7FE3D2}
+.fb.done .ft b{color:rgba(255,255,255,.75)}
+.fb.off{opacity:.45}
+.fb.goalrow .fm{color:#fff}
+.pass{margin-top:16px;background:var(--paper);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--lift)}
+.pass h3{font-size:15px;font-weight:900;color:var(--navy)}
+.pass h3 small{font-weight:500;font-size:12.5px;color:var(--ink2);margin-left:8px}
+.stamps{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.stp{width:84px;height:84px;border-radius:50%;display:grid;place-content:center;justify-items:center;text-align:center;border:2px dashed var(--wash2);color:var(--mist);font-family:var(--f-num);gap:2px}
+.stp b{font-size:10px;letter-spacing:.08em;font-weight:900;line-height:1.2}
+.stp small{font-family:var(--f-body);font-size:10px;font-weight:700}
+.stp .pl{width:18px;height:18px;transform:rotate(45deg)}
+.stp.on{border:3px double #C2452B;color:#C2452B;transform:rotate(-8deg);background:rgba(226,100,58,.07);box-shadow:0 0 0 3px rgba(226,100,58,.12)}
+.stp.on:nth-child(even){transform:rotate(6deg);border-color:#21408F;color:#21408F;background:rgba(33,64,143,.06);box-shadow:0 0 0 3px rgba(33,64,143,.1)}
+.road>li.fold{display:none}
+.ph{cursor:pointer}
+.ph .pc{position:relative;display:inline-flex;align-items:center;gap:6px;margin:12px 0 0 8px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:12.5px;font-weight:800;font-family:var(--f-num)}
+.ph .tgl{position:relative;display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:800;color:#FFD45A}
+.ph .tgl svg{width:14px;height:14px;transition:transform .2s;transform:rotate(90deg)}
+.phase.open .ph .tgl svg{transform:rotate(-90deg)}
+.phase .tgl .o{display:none}.phase.open .tgl .o{display:inline}.phase.open .tgl .c{display:none}
+.now .nx{display:block;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--sky)}
+.now .nl{display:block;margin:0;padding:0;min-height:0;background:none;box-shadow:none;border-radius:0;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.now a.nl{justify-self:stretch;margin-top:4px;padding:0;min-height:0}
+@media (max-width:640px){.fb .fm{font-size:13px;white-space:nowrap}.fb{grid-template-columns:86px minmax(0,1fr);padding:12px 14px}.fb .fs{grid-column:2;justify-self:start}.stp{width:72px;height:72px}}
 </style>
 </head>
 <body>
@@ -433,9 +477,14 @@ details.ls[open]>summary{margin-bottom:8px}
       </div>
       <p class="scount">ゴールまで <b id="gN">0</b> / 4</p>
     </section>
+    <section class="map" id="map" aria-labelledby="mapH">
+      <h2 class="sec-h" id="mapH"><span class="kick">Flight Board</span>全体マップ：12ヶ月のフライト</h2>
+      <p class="sec-p">入会からゴールまでは、この7つだけです。上から順に進めば大丈夫。<b id="mapNow"></b></p>
+      <div class="board"><div class="bh"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg>DEPARTURES<i>行を押すと、そのフェーズが開きます</i></div><div id="board"></div></div>
+      <div class="pass"><h3>パスポート<small>フェーズを終えるたびに、スタンプが押されます</small></h3><div class="stamps" id="stamps"></div></div>
+    </section>
     <h2 class="sec-h"><span class="kick">Your Roadmap</span>ロードマップ</h2>
-    <p class="sec-p">入会から12ヶ月のフライトプランです。紺色の搭乗券が「何ヶ月目に何をするか」、飛行機の丸がみんなで集まるイベント、数字の丸が会員サイトの動画です。</p>
-    <p class="pace"><b>進め方の目安</b>　1ヶ月目に搭乗準備、2ヶ月目に離陸して同期と走り出し、3〜4ヶ月目はシャッフルクラス、5〜6ヶ月目に本格展開、7〜12ヶ月目で貿易と英語を深めます。期限ではなく、この順番で進めば大丈夫という目安です。</p>
+    <p class="sec-p">いまいるフェーズだけ開いています。紺色の搭乗券を押すと、ほかのフェーズの中身も見られます。飛行機の丸がみんなで集まるイベント、数字の丸が会員サイトの動画です。</p>
     <ol class="road" id="road"></ol>
     <div class="fin"><span class="node"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg></span><p>到着｜グローバルフリーランス<small>4つがそろったら到着です。海外で、乾杯の写真を。</small></p></div>
 
@@ -591,17 +640,20 @@ var FLG='<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l
 
 /* ---------- 描く（1回だけ） ---------- */
 function build(){
-  var h="",r="",num=0;
+  var h="",r="",num=0,bd="",sp="",ph="";
   STAGES.forEach(function(st,i){
     var ks=keys(st),ki=0;
     if(st.phase){
-      h+='<li class="phase" data-ph="'+st.id+'"><div class="ph'+(st.img?' hasimg':'')+'">'+(st.img?'<span class="pi im-'+st.img+'" aria-hidden="true"></span>':'')+'<span class="mo">'+esc(st.mo)+'</span><span class="tag">'+PL+esc(st.tag)+'<i>'+esc(st.tagj)+'</i></span><h3>'+esc(st.phase)+'</h3><p>'+esc(st.pdesc)+'</p>'+(st.ms?'<span class="ms">'+FLG+'このフェーズの到達点：<b>'+esc(st.ms)+'</b></span>':'')+(st.img?'':'<span class="stub" aria-hidden="true">'+PL+'<b>'+esc(st.tag)+'</b></span>')+'</div></li>';
+      ph=st.id;
+      bd+='<a class="fb" id="b-'+st.id+'" href="#ph-'+st.id+'" data-open="'+st.id+'"><span class="fm"><small>'+esc(st.tag)+'</small>'+esc(st.mo)+'</span><span class="ft"><b>'+esc(st.phase)+'</b><small>'+(st.ms?'到達点：'+esc(st.ms):esc(st.pdesc))+'</small><span class="fbar"><i></i></span></span><span class="fs"></span></a>';
+      sp+='<span class="stp" id="sp-'+st.id+'">'+PL+'<b>'+esc(st.tag)+'</b><small>'+esc(st.mo)+'</small></span>';
+      h+='<li class="phase" id="ph-'+st.id+'" data-ph="'+st.id+'"><div class="ph'+(st.img?' hasimg':'')+'">'+(st.img?'<span class="pi im-'+st.img+'" aria-hidden="true"></span>':'')+'<span class="mo">'+esc(st.mo)+'</span><span class="tag">'+PL+esc(st.tag)+'<i>'+esc(st.tagj)+'</i></span><h3>'+esc(st.phase)+'</h3><p>'+esc(st.pdesc)+'</p>'+(st.ms?'<span class="ms">'+FLG+'このフェーズの到達点：<b>'+esc(st.ms)+'</b></span>':'')+'<span class="pc" id="pc-'+st.id+'"></span><span class="tgl">'+ARW+'<span class="c">中身を見る</span><span class="o">たたむ</span></span>'+(st.img?'':'<span class="stub" aria-hidden="true">'+PL+'<b>'+esc(st.tag)+'</b></span>')+'</div></li>';
       r+='<li id="r-'+st.id+'"><a href="#'+st.id+'" aria-label="'+esc(st.mo+" "+st.phase)+'"><span class="rn">'+esc(st.camp)+'</span>'+PL+'</a><span><b>'+esc(st.mo)+'</b><br>'+esc(st.camp==="入会"?"ファーストチアーズ":st.phase.split("、")[0])+'</span></li>';
     }
-    if(st.wk)h+='<li class="wk"><span class="wd"></span><p><b>'+esc(st.wk)+'</b>'+esc(st.wkd)+'</p></li>';
+    if(st.wk)h+='<li class="wk" data-ph="'+ph+'"><span class="wd"></span><p><b>'+esc(st.wk)+'</b>'+esc(st.wkd)+'</p></li>';
     var tst=st.test?'<label class="test"><input class="cb" type="checkbox" data-k="T:'+st.id+'"><span><span class="tl">'+(st.ev?'できたらチェック':'通過の合図（行動でチェック）')+'</span><span class="tt">'+esc(st.test)+'</span></span></label>':'';
     if(st.ev){
-      h+='<li class="st evn" id="li-'+st.id+'"><span class="node">'+PL+'</span><article class="card evc" id="'+st.id+'">'+
+      h+='<li class="st evn" data-ph="'+ph+'" id="li-'+st.id+'"><span class="node">'+PL+'</span><article class="card evc" id="'+st.id+'">'+
         '<div class="hd"><h3>'+esc(st.title)+'</h3><span class="chip here">'+PIN+'いまここ</span><span class="chip ok">達成</span><span class="chip evt">'+(st.goals?'目標':st.id==="k1"?'目安':'イベント')+'</span></div>'+
         '<p class="when">'+esc(st.when)+'</p><p class="ed">'+esc(st.out)+'</p>'+
         (st.goals?'<div class="gls"><label>新規DMを送る数<input type="text" inputmode="numeric" maxlength="12" data-gl="dm" placeholder="例：300通"></label><label>サンプル決済の獲得<input type="text" inputmode="numeric" maxlength="12" data-gl="sp" placeholder="例：2件"></label><label>英語での商談<input type="text" inputmode="numeric" maxlength="12" data-gl="mt" placeholder="例：3回"></label></div>':'')+
@@ -609,7 +661,7 @@ function build(){
       return;
     }
     if(!st.opt)num++;
-    h+='<li class="st'+(st.opt?' opt':'')+'" id="li-'+st.id+'"><span class="node num"><span>'+(st.opt?'':num)+'</span>'+CHK+'</span><article class="card" id="'+st.id+'">'+
+    h+='<li class="st'+(st.opt?' opt':'')+'" data-ph="'+ph+'" id="li-'+st.id+'"><span class="node num"><span>'+(st.opt?'':num)+'</span>'+CHK+'</span><article class="card" id="'+st.id+'">'+
       '<div class="hd"><h3>'+esc(st.title)+'</h3><span class="chip here">'+PIN+'いまここ</span><span class="chip ok">達成</span>'+(st.opt?'<span class="chip opt">グループ講座・余裕があれば</span>':'')+'<span class="chip'+(st.type===E?" eng":st.type===C?" com":"")+'">'+st.type+'</span></div>'+
       '<p class="meta">'+ks.length+'レッスン・動画 '+total(st)+'</p>'+
       '<div class="goal"><span class="gk">'+FLG+'<span class="b">ここまで来ると</span><span class="a">達成しました</span></span><span class="gt">'+esc(st.badge)+'</span><span class="gd">'+esc(st.out)+'</span></div>'+
@@ -623,7 +675,8 @@ function build(){
     });
     h+='<button type="button" class="all" data-all="'+st.id+'"></button></details></article></li>';
   });
-  $("road").innerHTML=h; $("route").innerHTML=r;
+  bd+='<a class="fb goalrow" href="#summit"><span class="fm"><small>ARRIVAL</small>到着</span><span class="ft"><b>グローバルフリーランス</b><small>収入・英語・フリーランス・マイルの4つがそろった状態</small></span><span class="fs" id="bGoal"></span></a>';
+  $("road").innerHTML=h; $("route").innerHTML=r; $("board").innerHTML=bd; $("stamps").innerHTML=sp;
   var s="";
   HELP.forEach(function(g){
     s+='<details><summary>'+ARW+esc(g.n)+(g.t===E?'<span class="chip eng">英語</span>':'')+'<span class="c">'+g.l.length+'</span></summary><ul>';
@@ -643,7 +696,7 @@ function build(){
 }
 
 /* ---------- 状態を画面に当てる ---------- */
-var prevDone={},first=true;
+var prevDone={},first=true,lastCur=null;
 function apply(){
   var all=0,dn=0,sAll=0,sDn=0,cur=null,curMo="",camp=null,camps=[];
   [].forEach.call(document.querySelectorAll("input[data-k]"),function(c){c.checked=!!state.done[c.getAttribute("data-k")]});
@@ -656,7 +709,7 @@ function apply(){
     if(cnt){all+=ks.length;dn+=d;sAll++;if(comp)sDn++;else if(!cur){cur=st;curMo=camp.mo}}
     var isCur=cnt&&cur===st;
     if(cnt){camp.n++;if(comp)camp.d++;if(isCur)camp.cur=true}
-    li.className="st"+(st.ev?" evn":"")+(st.opt?" opt":"")+(!on?" off":comp?" done":isCur?" cur":"");
+    li.className="st"+(st.ev?" evn":"")+(st.opt?" opt":"")+(!on?" off":comp?" done":isCur?" cur":"")+(li.classList.contains("fold")?" fold":"");
     if(!st.ev){
       li.querySelector(".tk i").style.width=(d/ks.length*100)+"%";
       li.querySelector(".pg .n").textContent=d+" / "+ks.length;
@@ -666,7 +719,20 @@ function apply(){
     prevDone[st.id]=comp;
     if(first&&isCur&&!st.ev)li.querySelector("details").open=true;
   });
-  camps.forEach(function(c){$("r-"+c.id).className=!c.n?"off":c.d===c.n?"done":c.cur?"cur":""});
+  var curCamp=null;
+  camps.forEach(function(c){
+    var s=!c.n?"off":c.d===c.n?"done":c.cur?"cur":"";if(c.cur)curCamp=c;
+    $("r-"+c.id).className=s;
+    var b=$("b-"+c.id);b.className="fb "+s;
+    b.querySelector(".fs").textContent=s==="done"?"完了":s==="cur"?"搭乗中":s==="off"?"対象外":"これから";
+    b.querySelector(".fbar i").style.width=(c.n?c.d/c.n*100:0)+"%";
+    $("pc-"+c.id).textContent=c.d+" / "+c.n+" 完了";
+    $("sp-"+c.id).className="stp"+(s==="done"?" on":"");
+  });
+  $("bGoal").textContent=gn+" / 4";
+  $("mapNow").textContent=curCamp?"いまは「"+curCamp.mo+"」です。":"全フェーズ完了です。";
+  if(first)camps.forEach(function(c){setOpen(c.id,c===curCamp)});else if(curCamp&&lastCur!==curCamp.id)setOpen(curCamp.id,true);
+  lastCur=curCamp?curCamp.id:null;
   var pct=all?Math.round(dn/all*100):0; if(pct===100&&dn<all)pct=99;
   $("pct").textContent=pct; $("ringFg").style.strokeDashoffset=(326.73*(1-(all?dn/all:0))).toFixed(2);
   $("cDone").textContent=dn; $("cAll").textContent=all; $("sDone").textContent=sDn; $("sAll").textContent=sAll;
@@ -675,13 +741,22 @@ function apply(){
   if(cur){
     $("eyeN").textContent=curMo;
     var left=keys(cur).filter(function(k){return !state.done[k]}).length;
-    now.innerHTML='<span class="k">'+PIN+'いまここ（'+esc(curMo)+'）</span><span class="t">'+esc(cur.title)+'</span><span class="g">'+(cur.ev?esc(cur.when)+'。できたらチェックして次へ。':(left?'あと <b class="num">'+left+'</b> レッスン'+(cur.test?'と通過の合図':'')+'で':'あとは通過の合図をチェックすれば')+' <b>「'+esc(cur.badge)+'」</b>')+'</span><a href="#'+cur.id+'">ここを開く'+ARW+'</a>';
+    now.innerHTML='<span class="k">'+PIN+'いまここ（'+esc(curMo)+'）</span><span class="t">'+esc(cur.title)+'</span>'+nextUp(cur)+'<span class="g">'+(cur.ev?esc(cur.when)+'。できたらチェックして次へ。':(left?'あと <b class="num">'+left+'</b> レッスン'+(cur.test?'と通過の合図':'')+'で':'あとは通過の合図をチェックすれば')+' <b>「'+esc(cur.badge)+'」</b>')+'</span><a href="#'+cur.id+'">ここを開く'+ARW+'</a>';
   }else{
     $("eyeN").textContent="GOAL";
     now.innerHTML='<span class="k">'+FLG+'ゴール</span><span class="t">12ヶ月の道のりを歩き切りました</span><span class="g">4つの状態をそろえて、海外で乾杯の写真を。</span>';
   }
   first=false;
 }
+function nextUp(st){
+  var ks=keys(st).filter(function(k){return !state.done[k]}).slice(0,3);if(!ks.length)return "";
+  return '<span class="nx">次に見る動画</span>'+ks.map(function(k){return lnk(k.slice(2),"nl")}).join("");
+}
+function setOpen(id,on){
+  var p=$("ph-"+id);if(!p)return;p.classList.toggle("open",on);
+  [].forEach.call(document.querySelectorAll('#road>li[data-ph="'+id+'"]:not(.phase)'),function(li){li.classList.toggle("fold",!on)});
+}
+function reveal(el){var li=el&&el.closest&&el.closest("li[data-ph]");if(li)setOpen(li.getAttribute("data-ph"),true)}
 var toastT;
 function toast(a,b){var t=$("toast");t.innerHTML=esc(a)+"<small>"+esc(b)+"</small>";t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},4200)}
 
@@ -696,9 +771,11 @@ document.querySelector(".seg").addEventListener("click",function(e){var p=e.targ
 function fillGl(){[].forEach.call(document.querySelectorAll("input[data-gl]"),function(c){c.value=state.gl[c.getAttribute("data-gl")]||""})}
 fillGl();
 $("road").addEventListener("input",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-gl");if(!k)return;state.gl[k]=e.target.value.slice(0,12);persist()});
-function openHash(){var el=location.hash&&document.getElementById(location.hash.slice(1));if(el&&el.classList.contains("card")){var d=el.querySelector("details");if(d)d.open=true}}
-window.addEventListener("hashchange",openHash);
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#s"],a[href^="#g"],a[href^="#e"],a[href^="#m"],a[href^="#k"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(el){var d=el.querySelector("details");if(d)d.open=true}});
+$("road").addEventListener("click",function(e){var p=e.target.closest&&e.target.closest(".phase");if(!p)return;setOpen(p.getAttribute("data-ph"),!p.classList.contains("open"))});
+$("board").addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-open]");if(a)setOpen(a.getAttribute("data-open"),true)});
+function openHash(){var el=location.hash&&document.getElementById(location.hash.slice(1));reveal(el);if(el&&el.classList.contains("card")){var d=el.querySelector("details");if(d)d.open=true}}
+window.addEventListener("hashchange",openHash);openHash();
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#s"],a[href^="#g"],a[href^="#e"],a[href^="#m"],a[href^="#k"]');if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));reveal(el);if(el){var d=el.querySelector("details");if(d)d.open=true}});
 
 /* ---------- アカウントに保存（使えるときだけ。使えなければ端末保存のまま） ---------- */
 (async function(){
