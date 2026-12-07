@@ -429,21 +429,6 @@ details.ls[open]>summary{margin-bottom:8px}
 .now .nl{display:block;margin:0;padding:0;min-height:0;background:none;box-shadow:none;border-radius:0;font-size:13.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
 .now a.nl{justify-self:stretch;margin-top:4px;padding:0;min-height:0}
 @media (max-width:640px){.fb .fm{font-size:13px;white-space:nowrap}.fb{grid-template-columns:86px minmax(0,1fr);padding:12px 14px}.fb .fs{grid-column:2;justify-self:start}.stp{width:72px;height:72px}}
-
-/* ---- 第5版：マイル・搭乗クラス・連続記録・お祝い ---- */
-.gm{display:grid;gap:8px;margin-top:14px;width:100%}
-.gm .gi{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px;text-align:left}
-.gm .gi b{font-family:var(--f-num);font-size:20px;font-weight:900;color:#FFD45A;font-variant-numeric:tabular-nums}
-.gm .gi small{display:block;font-size:11.5px;color:rgba(255,255,255,.75)}
-.gm .gi .pl{width:22px;height:22px;color:#FFD45A;transform:rotate(45deg)}
-.gm .fl{width:22px;height:22px;flex:none;fill:#FF9A5C}
-.gm .gi.cold .fl{fill:rgba(255,255,255,.35)}
-.gm .cbar{display:block;height:5px;border-radius:3px;background:rgba(255,255,255,.16);margin-top:5px;overflow:hidden}
-.gm .cbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFE59A,#F2B705);transition:width .5s}
-.cf{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.cf i{position:absolute;top:-16px;width:9px;height:14px;border-radius:2px;animation:cfall 1.9s ease-in forwards}
-@keyframes cfall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
-@media (prefers-reduced-motion:reduce){.cf{display:none}}
 </style>
 </head>
 <body>
@@ -470,10 +455,6 @@ details.ls[open]>summary{margin-bottom:8px}
           <div class="cap"><div class="pct"><span id="pct">0</span><small>%</small></div><div class="lbl">全体の進み具合</div></div>
         </div>
         <p class="cnt"><span><b id="cDone">0</b> / <b id="cAll">0</b> レッスン完了</span><i class="sep" style="font-style:normal">・</i><span><b id="sDone">0</b> / <b id="sAll">0</b> ステージ達成</span></p>
-        <div class="gm">
-          <div class="gi"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.500 1.500 0 0 0-3 0V9l-8 5v2l8-2.500V19l-2 1.500V22l3.500-1 3.500 1v-1.500L13 19v-5.500z"/></svg><span style="flex:1"><b id="mi">0</b> マイル<small id="cls"></small><span class="cbar"><i id="clsBar"></i></span></span></div>
-          <div class="gi cold" id="stkBox"><svg class="fl" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 1.500s.8 2.700-.9 5.100C11 8.900 8 10.500 8 14a4 4 0 0 0 1.300 3c-.2-1.700.5-3 1.700-3.800.2 1.800 2 2.300 2 4.300 0 .9-.4 1.700-1 2.200 3-.3 6-2.400 6-6.700 0-4.600-3.300-6.400-4.500-11.500z"/></svg><span><b id="stk">0</b> 日連続<small id="stkS"></small></span></div>
-        </div>
       </div>
     </div>
     <nav class="route" aria-label="全体の道のり"><ol id="route"></ol></nav>
@@ -623,18 +604,14 @@ var HELP=[
 ];
 
 /* ---------- 状態 ---------- */
-var KEY="cm-roadmap-v1", state={done:{},plan:"both",ev:"",gl:{},days:[]}, ref=null, saveT=null, saving=false, dirty=false;
+var KEY="cm-roadmap-v1", state={done:{},plan:"both",ev:"",gl:{}}, ref=null, saveT=null, saving=false, dirty=false;
 /* 旧形式のチェック（"s4-0-2" のような並び順キー）を、レッスンIDのキーに引き継ぐ */
 var LEGACY={};
 STAGES.forEach(function(st){st.groups.forEach(function(g,gi){var li=0;g.l.forEach(function(x){if(!x[2])LEGACY[st.id+"-"+gi+"-"+(li++)]="L:"+x[0]})})});
 function loadDone(arr){state.done={};(Array.isArray(arr)?arr:[]).forEach(function(k){if(typeof k!=="string")return;if(LEGACY[k])k=LEGACY[k];state.done[k]=1})}
-try{var raw=JSON.parse(localStorage.getItem(KEY)||"null");if(raw){loadDone(raw.done);if(raw.plan==="trade")state.plan="trade";if(typeof raw.ev==="string")state.ev=raw.ev.slice(0,120);loadGl(raw.gl);loadDays(raw.days)}}catch(e){}
+try{var raw=JSON.parse(localStorage.getItem(KEY)||"null");if(raw){loadDone(raw.done);if(raw.plan==="trade")state.plan="trade";if(typeof raw.ev==="string")state.ev=raw.ev.slice(0,120);loadGl(raw.gl)}}catch(e){}
 function loadGl(g){state.gl={};if(g&&typeof g==="object")["dm","sp","mt"].forEach(function(k){if(typeof g[k]==="string")state.gl[k]=g[k].slice(0,12)})}
-function loadDays(a){state.days=(Array.isArray(a)?a:[]).filter(function(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x)}).slice(-90)}
-function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-function markToday(){var s=ymd(new Date());if(state.days.indexOf(s)<0){state.days.push(s);state.days=state.days.slice(-90)}}
-function streak(){var d=new Date(),n=0;if(state.days.indexOf(ymd(d))<0)d.setDate(d.getDate()-1);while(state.days.indexOf(ymd(d))>=0){n++;d.setDate(d.getDate()-1)}return n}
-function snapshot(){return {done:Object.keys(state.done),plan:state.plan,ev:state.ev,gl:state.gl,days:state.days}}
+function snapshot(){return {done:Object.keys(state.done),plan:state.plan,ev:state.ev,gl:state.gl}}
 function persist(){
   try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}
   if(!ref)return; dirty=true; clearTimeout(saveT); saveT=setTimeout(push,700);
@@ -719,7 +696,7 @@ function build(){
 }
 
 /* ---------- 状態を画面に当てる ---------- */
-var prevDone={},first=true,lastCur=null,lastCls=0;
+var prevDone={},first=true,lastCur=null;
 function apply(){
   var all=0,dn=0,sAll=0,sDn=0,cur=null,curMo="",camp=null,camps=[];
   [].forEach.call(document.querySelectorAll("input[data-k]"),function(c){c.checked=!!state.done[c.getAttribute("data-k")]});
@@ -738,7 +715,6 @@ function apply(){
       li.querySelector(".pg .n").textContent=d+" / "+ks.length;
       li.querySelector(".all").textContent=comp?"このステージのチェックを外す":"このステージをすべて完了にする";
     }
-    if(!first&&cnt&&comp&&!prevDone[st.id])confetti();
     if(!first&&cnt&&comp&&!prevDone[st.id])toast("達成："+st.badge,st.ev?"次へ進みましょう。":st.out);
     prevDone[st.id]=comp;
     if(first&&isCur&&!st.ev)li.querySelector("details").open=true;
@@ -754,18 +730,6 @@ function apply(){
     $("sp-"+c.id).className="stp"+(s==="done"?" on":"");
   });
   $("bGoal").textContent=gn+" / 4";
-  var mi=0,st2=0;Object.keys(state.done).forEach(function(k){var c=k.charAt(0);mi+=c==="L"?10:c==="T"?100:c==="G"?1000:0});
-  camps.forEach(function(c){if(c.n&&c.d===c.n){mi+=500;st2++}});
-  var CL=[[0,"エコノミー"],[1000,"プレミアムエコノミー"],[3000,"ビジネス"],[6000,"ファースト"]],ci=0;
-  CL.forEach(function(c,i){if(mi>=c[0])ci=i});
-  $("mi").textContent=mi.toLocaleString();
-  $("cls").textContent=CL[ci][1]+"クラス"+(CL[ci+1]?"　あと"+(CL[ci+1][0]-mi).toLocaleString()+"マイルで"+CL[ci+1][1]:"　最上位です");
-  $("clsBar").style.width=(CL[ci+1]?(mi-CL[ci][0])/(CL[ci+1][0]-CL[ci][0])*100:100)+"%";
-  if(!first&&ci>lastCls){toast(CL[ci][1]+"クラスに昇格","マイルが"+CL[ci][0].toLocaleString()+"に届きました。");confetti()}
-  lastCls=ci;
-  var sk=streak(),today=state.days.indexOf(ymd(new Date()))>=0;
-  $("stk").textContent=sk;$("stkBox").className="gi"+(today?"":" cold");
-  $("stkS").textContent=today?"今日のぶん、達成です":sk?"今日1つチェックすると記録がのびます":"1つチェックすると記録が始まります";
   $("mapNow").textContent=curCamp?"いまは「"+curCamp.mo+"」です。":"全フェーズ完了です。";
   if(first)camps.forEach(function(c){setOpen(c.id,c===curCamp)});else if(curCamp&&lastCur!==curCamp.id)setOpen(curCamp.id,true);
   lastCur=curCamp?curCamp.id:null;
@@ -793,22 +757,16 @@ function setOpen(id,on){
   [].forEach.call(document.querySelectorAll('#road>li[data-ph="'+id+'"]:not(.phase)'),function(li){li.classList.toggle("fold",!on)});
 }
 function reveal(el){var li=el&&el.closest&&el.closest("li[data-ph]");if(li)setOpen(li.getAttribute("data-ph"),true)}
-function confetti(){
-  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  var b=document.createElement("div"),c=["#F2B705","#FFD45A","#2F86D6","#E2643A","#4FD1BC","#FFFFFF"];b.className="cf";
-  for(var i=0;i<46;i++){var x=document.createElement("i");x.style.left=(Math.random()*100)+"%";x.style.background=c[i%c.length];x.style.animationDelay=(Math.random()*.5)+"s";x.style.transform="rotate("+(Math.random()*360)+"deg)";b.appendChild(x)}
-  document.body.appendChild(b);setTimeout(function(){b.remove()},2700);
-}
 var toastT;
 function toast(a,b){var t=$("toast");t.innerHTML=esc(a)+"<small>"+esc(b)+"</small>";t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on")},4200)}
 
 /* ---------- 操作 ---------- */
 build(); apply();
 if(window.matchMedia("(max-width:860px)").matches)$("side").open=false;
-document.addEventListener("change",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(!k)return;if(e.target.checked){state.done[k]=1;markToday()}else delete state.done[k];persist();apply()});
+document.addEventListener("change",function(e){var k=e.target.getAttribute&&e.target.getAttribute("data-k");if(!k)return;if(e.target.checked)state.done[k]=1;else delete state.done[k];persist();apply()});
 $("road").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-all]");if(!b)return;
   var st=STAGES.filter(function(s){return s.id===b.getAttribute("data-all")})[0],ks=keys(st),comp=ks.every(function(k){return state.done[k]});
-  ks.forEach(function(k){if(comp)delete state.done[k];else state.done[k]=1});if(!comp)markToday();persist();apply()});
+  ks.forEach(function(k){if(comp)delete state.done[k];else state.done[k]=1});persist();apply()});
 document.querySelector(".seg").addEventListener("click",function(e){var p=e.target.getAttribute("data-plan");if(!p||p===state.plan)return;state.plan=p;first=true;persist();apply()});
 function fillGl(){[].forEach.call(document.querySelectorAll("input[data-gl]"),function(c){c.value=state.gl[c.getAttribute("data-gl")]||""})}
 fillGl();
@@ -828,7 +786,7 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
     var id=await user.id(); if(!id)return;
     var r=db.collection("data/users/"+id).doc("roadmap"),snap=await r.get();
     if(snap.exists){
-      var d=snap.data()||{};loadDone(d.done);state.plan=d.plan==="trade"?"trade":"both";state.ev=typeof d.ev==="string"?d.ev.slice(0,120):"";loadGl(d.gl);fillGl();loadDays(d.days);
+      var d=snap.data()||{};loadDone(d.done);state.plan=d.plan==="trade"?"trade":"both";state.ev=typeof d.ev==="string"?d.ev.slice(0,120):"";loadGl(d.gl);fillGl();
       try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}
       first=true;apply();ref=r;
     }else{ await r.set(snapshot()); ref=r; }
