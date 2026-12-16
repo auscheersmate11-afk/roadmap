@@ -705,7 +705,7 @@ function build(){
     st.groups.forEach(function(g){
       if(g.n)h+='<p class="grp">'+esc(g.n)+'</p>';
       h+='<ul class="les">';
-      g.l.forEach(function(x){var k=ks[ki++];h+='<li><input type="checkbox" id="c-'+k+'" data-k="'+k+'" aria-label="'+esc(LES[x[0]][1])+'を完了にする">'+lnk(x[0],"ti")+(x[2]?'<span class="new">NEW</span>':'')+'<span class="du">'+short(x[1])+'</span>'+EXT+(OUT[x[0]]?'<span class="ou">'+esc(OUT[x[0]])+'</span>':'')+'</li>'});
+      g.l.forEach(function(x){var k=ks[ki++];h+='<li><input type="checkbox" id="c-'+k+'" data-k="'+k+'" aria-label="'+esc(LES[x[0]][1])+'を完了にする">'+lnk(x[0],"ti")+'<span class="du">'+short(x[1])+'</span>'+EXT+(OUT[x[0]]?'<span class="ou">'+esc(OUT[x[0]])+'</span>':'')+'</li>'});
       h+='</ul>';
     });
     h+='<button type="button" class="all" data-all="'+st.id+'"></button></details></article></li>';
